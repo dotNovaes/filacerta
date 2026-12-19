@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FilaCerta – protótipo</title>
+<meta name="description" content="FilaCerta: protótipo de organizador de fila de pedidos do WhatsApp para lanchonetes.">
+<meta name="theme-color" content="#1F8F5F">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><h1>FilaCerta</h1><p>Balcão da Hamburgueria do Bairro · pedidos do WhatsApp viram comandas</p><button class="b" id="reset" style="margin-left:auto">Reiniciar demo</button></header>
+<main>
+<section class="zap" aria-label="WhatsApp simulado">
+ <div class="tabs" id="tabs"></div>
+ <div class="msgs" id="msgs"></div>
+ <div class="bar">
+  <input id="txt" placeholder="Responder ou escrever como cliente">
+  <button class="b" id="send">Enviar</button>
+  <button class="b" id="asCli">Como cliente</button>
+  <button class="b go" id="gen">Gerar comanda</button>
+  <button class="b" id="newCli">+ Cliente simulado</button>
+ </div>
+</section>
+<section class="right"><div class="board" id="board"></div>
+<details class="hist"><summary id="histSum">Histórico de pedidos concluídos</summary><div id="hist"></div></details></section>
+</main>
+<dialog id="dlg"><div class="cmd" id="cmd"></div><div style="display:flex;gap:6px;padding:0 18px 18px"><button class="b" onclick="dlg.close()">Fechar</button></div></dialog>
+<dialog id="ed"><div class="cmd" id="edBody"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js" defer></script>
+</body>
+</html>
