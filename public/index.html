@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header><h1>FilaCerta</h1><p>Balcão da Hamburgueria do Bairro · pedidos do WhatsApp viram comandas</p><button class="b" id="reset" style="margin-left:auto">Reiniciar demo</button></header>
+<header><h1>FilaCerta</h1><p>Balcão da Hamburgueria do Bairro · pedidos do WhatsApp viram comandas</p><button class="b" id="reset" style="margin-left:auto">Reiniciar demo</button><button class="b" id="logout">Sair</button></header>
 <main>
 <section class="zap" aria-label="WhatsApp simulado">
  <div class="tabs" id="tabs"></div>
@@ -29,6 +29,7 @@
 <dialog id="dlg"><div class="cmd" id="cmd"></div><div style="display:flex;gap:6px;padding:0 18px 18px"><button class="b" onclick="dlg.close()">Fechar</button></div></dialog>
 <dialog id="ed"><div class="cmd" id="edBody"></div></dialog>
 <div id="toast" role="status"></div>
+<div id="login"><form id="lf"><h2>FilaCerta</h2><p>Entre para acessar o balcão.</p><label>Usuário<input id="lu" autocomplete="username" value="admin"></label><label>Senha<input id="lp" type="password" autocomplete="current-password"></label><p id="le" role="alert"></p><button class="b go" type="submit">Entrar</button></form></div>
 <script src="app.js" defer></script>
 </body>
 </html>

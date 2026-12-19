@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: filacerta
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "20"
+      - key: DATABASE_URL
+        sync: false        # cole a string de conexão do Neon no painel do Render
+      - key: JWT_SECRET
+        generateValue: true

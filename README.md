@@ -1,25 +1,34 @@
-# FilaCerta — protótipo web
+# FilaCerta — protótipo com login, API e PostgreSQL (Neon) para o Render
 
-Site estático (HTML + CSS + JS), sem build e sem servidor. O WhatsApp é simulado e os dados ficam no `localStorage` do navegador.
+Node/Express serve o front-end (`public/`) e uma API (`/api`) que grava no PostgreSQL. Login padrão de demonstração: **admin / admin**.
 
-## Estrutura
-- `index.html` — página
-- `styles.css` — estilos (claro/escuro automático)
-- `app.js` — lógica: chat simulado, extração do pedido, quadro Kanban, edição, histórico
+## 1. Banco no Neon
+1. Crie um projeto em neon.tech.
+2. No **SQL Editor**, cole e execute o conteúdo de `schema.sql` (ou rode `DATABASE_URL="..." npm run db:init`).
+3. Em **Connect**, copie a string de conexão (use a versão *pooled*, com `-pooler` no host). Ela termina com `?sslmode=require`.
+
+## 2. Hospedar no Render
+1. Suba esta pasta para um repositório no GitHub.
+2. No Render: **New → Blueprint** (usa o `render.yaml`) ou **New → Web Service** com Build `npm install` e Start `npm start`.
+3. Defina as variáveis de ambiente:
+   - `DATABASE_URL` — a string do Neon
+   - `JWT_SECRET` — texto longo e aleatório (o Blueprint gera sozinho)
+   - `NODE_ENV=production`
+4. Após o deploy, abra a URL do serviço e entre com admin / admin.
+
+O plano gratuito do Render "dorme" após inatividade e o Neon também suspende o compute; o primeiro acesso pode levar alguns segundos (o pool tem timeout de 15 s para isso).
 
 ## Rodar localmente
 ```
-python3 -m http.server 8000
+cp .env.example .env   # preencha DATABASE_URL
+npm install
+npm run db:init
+export $(grep -v '^#' .env | xargs) && npm start
 ```
-Abra http://localhost:8000 (também funciona abrindo o `index.html` direto).
+Abra http://localhost:3000.
 
-## Hospedar (grátis)
-- **GitHub Pages:** suba os 3 arquivos num repositório, em Settings → Pages escolha a branch `main` e a pasta raiz.
-- **Netlify:** acesse app.netlify.com/drop e arraste a pasta `filacerta-app`.
-- **Vercel:** `npx vercel` dentro da pasta, ou importe o repositório (Framework: Other).
-- **Cloudflare Pages:** conecte o repositório, sem comando de build, diretório de saída `/`.
-
-## Limites do protótipo
-- Dados salvos só no navegador de cada pessoa; não há login nem sincronização entre aparelhos.
-- A extração usa palavras-chave de um cardápio fixo (`MENU` em `app.js`), sem IA.
-- Integração real com WhatsApp exigiria a WhatsApp Business API e um backend.
+## Segurança (antes de usar de verdade)
+- Troque a senha do admin: `update users set password_hash = crypt('NOVA_SENHA', gen_salt('bf', 10)) where username='admin';`
+- `admin/admin` serve apenas para a demonstração. Não há limite de tentativas de login.
+- O estado de cada usuário é salvo inteiro a cada alteração (simples para o protótipo, não para alto volume).
+- O WhatsApp continua simulado.

@@ -57,11 +57,15 @@ function esc(s){return String(s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",
 function send(me){const c=chats.find(x=>x.id==cur),v=$("txt").value.trim();if(!c||!v)return;c.ms.push({t:v,me});if(!me){c.since=Date.now();c.done=false}$("txt").value="";render()}
 $("send").onclick=()=>send(true);$("asCli").onclick=()=>send(false);$("txt").onkeydown=e=>{if(e.key=="Enter")send(true)};
 $("gen").onclick=gen;$("newCli").onclick=()=>addChat(SAMPLES[si++%SAMPLES.length]);
-/* Persistência local: os dados ficam no navegador de quem usa */
-const KEY="filacerta:v1";
-function save(){try{localStorage.setItem(KEY,JSON.stringify({chats,orders,cur,si,seq}))}catch(e){}}
+/* Sincronização com a API (Postgres no Neon) */
+let ready=false,saveT,last="";
+async function api(p,o={}){const r=await fetch(p,{credentials:"same-origin",headers:{"Content-Type":"application/json"},...o});if(r.status===401){showLogin();throw new Error("não autenticado")}if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
+const snap=()=>JSON.stringify({chats,orders,cur,si,seq});
+function save(){if(!ready)return;const s=snap();if(s===last)return;clearTimeout(saveT);saveT=setTimeout(()=>api("/api/state",{method:"PUT",body:s}).then(()=>{last=s}).catch(()=>{}),800)}
 const _render=render;render=function(){_render();save()};
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.chats){({chats,orders,cur,si,seq}=d);return true}}catch(e){}return false}
-$("reset").onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
-setInterval(render,5000);
-if(load())render();else addChat(SAMPLES[si++]);
+function showLogin(){ready=false;$("login").hidden=false;$("lp").focus()}
+async function start(){try{const d=await api("/api/state");$("login").hidden=true;if(d.chats.length){({chats,orders,cur,si,seq}=d)}else addChat(SAMPLES[si++]);last=snap();ready=true;render()}catch(e){}}
+$("lf").onsubmit=async e=>{e.preventDefault();$("le").textContent="";try{const r=await fetch("/api/login",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:$("lu").value,password:$("lp").value})});if(!r.ok)throw 0;$("lp").value="";start()}catch(x){$("le").textContent="Usuário ou senha inválidos."}};
+$("logout").onclick=async()=>{ready=false;await fetch("/api/logout",{method:"POST",credentials:"same-origin"});location.reload()};
+$("reset").onclick=async()=>{try{await api("/api/state",{method:"DELETE"})}catch(e){}ready=false;location.reload()};
+setInterval(render,5000);start();

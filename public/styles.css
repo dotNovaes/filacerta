@@ -43,3 +43,11 @@ dialog{border:0;border-radius:8px;padding:0;background:var(--ticket);color:var(-
 button:disabled{opacity:.5;cursor:not-allowed}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;max-width:90%;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}#toast.on{opacity:1}
 @media print{body *{visibility:hidden}dialog[open],dialog[open] *{visibility:visible}dialog{position:fixed;top:0;left:0}}
+[hidden]{display:none!important}
+#login{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:30;padding:16px}
+#login[hidden]{display:none}
+#lf{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px}
+#lf h2{font:700 30px 'Barlow Condensed',sans-serif;margin:0}#lf p{margin:0;color:var(--muted)}
+#lf label{display:flex;flex-direction:column;gap:4px;font-weight:600}
+#lf input{padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+#le{color:var(--red)!important;min-height:1.4em}
