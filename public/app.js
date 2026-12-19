@@ -67,5 +67,4 @@ function showLogin(){ready=false;$("login").hidden=false;$("lp").focus()}
 async function start(){try{const d=await api("/api/state");$("login").hidden=true;if(d.chats.length){({chats,orders,cur,si,seq}=d)}else addChat(SAMPLES[si++]);last=snap();ready=true;render()}catch(e){}}
 $("lf").onsubmit=async e=>{e.preventDefault();$("le").textContent="";try{const r=await fetch("/api/login",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:$("lu").value,password:$("lp").value})});if(!r.ok)throw 0;$("lp").value="";start()}catch(x){$("le").textContent="Usuário ou senha inválidos."}};
 $("logout").onclick=async()=>{ready=false;await fetch("/api/logout",{method:"POST",credentials:"same-origin"});location.reload()};
-$("reset").onclick=async()=>{try{await api("/api/state",{method:"DELETE"})}catch(e){}ready=false;location.reload()};
 setInterval(render,5000);start();
